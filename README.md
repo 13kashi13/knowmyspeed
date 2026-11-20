@@ -1,118 +1,288 @@
-![LibreSpeed Logo](https://github.com/librespeed/speedtest/blob/master/.logo/logo3.png?raw=true)
+# KnowYourSpeed - Internet Speed Test
 
-# LibreSpeed
+![KnowYourSpeed](frontend/images/logo-custom.svg)
 
-No Flash, No Java, No Websocket, No Bullshit.
+A professional, self-hosted internet speed test website. Test download speed, upload speed, ping, and jitter with a beautiful modern interface.
 
-This is a very lightweight speed test implemented in Javascript, using XMLHttpRequest and Web Workers.
+## ✨ Features
 
-## Try it
+- 🚀 **Fast & Accurate** - Professional speed testing algorithms
+- 📊 **Download Speed** - Measure your download bandwidth
+- 📤 **Upload Speed** - Test your upload capacity
+- 📡 **Ping & Jitter** - Network latency measurements
+- 🌍 **IP Detection** - Automatic geolocation with ISP info
+- 🎨 **Modern UI** - Clean, responsive design
+- 📱 **Mobile Friendly** - Works on all devices
+- 🔒 **Privacy First** - Self-hosted, no data collection
+- 🌐 **Multi-language Ready** - Easy to translate
+- 📈 **Stability Test** - Extended latency monitoring
 
-[Take a speed test](https://librespeed.org)
+## 🎯 Demo
 
-## Compatibility
+Test it yourself: [Live Demo](#) _(Add your deployed URL here)_
 
-All modern browsers are supported: IE11, latest Edge, latest Chrome, latest Firefox, latest Safari.
-Works with mobile versions too.
+## 📦 Quick Start
 
-## Features
+### Requirements
 
-* Download
-* Upload
-* Ping
-* Jitter
-* IP Address, ISP, distance from server (optional)
-* Telemetry (optional)
-* Results sharing (optional)
-* Multiple Points of Test (optional)
-* Connection stability test with latency charting, loss tracking, threshold alerts, and CSV export
+- PHP 5.4+ (PHP 7.4+ recommended)
+- Web server (Apache, Nginx, LiteSpeed)
+- SSL certificate (Let's Encrypt recommended)
+- Domain or subdomain
 
-![Screenrecording of a running Speedtest](https://speedtest.fdossena.com/mpot_v7.gif)
+### Installation
 
-## Server requirements
+1. **Download the code:**
+   ```bash
+   git clone https://github.com/yourusername/knowyourspeed.git
+   cd knowyourspeed
+   ```
 
-* A reasonably fast web server with Apache 2 (nginx, IIS also supported)
-* PHP 5.4 or newer (other backends also available)
-* MariaDB or MySQL database to store test results (optional, Microsoft SQL Server, PostgreSQL and SQLite also supported)
-* A fast! internet connection
+2. **Upload to your web server:**
+   - Via FTP, cPanel, or SCP
+   - Upload all files to your web root (e.g., `/var/www/html/`)
 
-## Installation
+3. **Set permissions:**
+   ```bash
+   chmod -R 755 backend/
+   ```
 
-Assuming you have PHP and a web server installed, the installation steps are quite simple.
+4. **Configure your domain:**
+   - Point your domain to your server
+   - Enable SSL (Let's Encrypt)
 
-1. Download the source code and extract it
-1. Copy the project files to your web server's shared folder (ie. `/var/www/html/speedtest` for Apache), keeping the layout as it is in the repository. The modern UI loads its assets from `frontend/`, so that directory is copied as a whole rather than unpacked.
-1. Optionally, copy the results folder too, and set up the database using the config file in it.
-1. Be sure your permissions allow read and execute access where needed.
-1. Visit YOURSITE/speedtest/index.html and voila!
+5. **Visit your site:**
+   ```
+   https://yourdomain.com
+   ```
 
-### Installation Video
+That's it! 🎉
 
-This video shows the installation process of a standalone LibreSpeed server: [Quick start installation guide for Debian 12](https://fdossena.com/?p=speedtest/quickstart_deb12.frag)
+## 🚀 Deployment Options
 
-More videos will be added later.
+### Option 1: Shared Hosting (Easiest)
 
-## Android app
+1. Buy hosting with PHP support
+2. Upload files via cPanel File Manager
+3. Enable SSL (usually 1-click)
+4. Done!
 
-A template to build an Android client for your LibreSpeed installation is available [here](https://github.com/librespeed/speedtest-android).
+**Recommended:** Namecheap, Bluehost, Hostinger
 
-## CLI client
+### Option 2: VPS (Recommended)
 
-A command line client is available [here](https://github.com/librespeed/speedtest-cli).
+**DigitalOcean Example:**
 
-## .NET client
+```bash
+# 1. Create a droplet (Ubuntu 22.04)
+# 2. SSH into your server
+ssh root@your-server-ip
 
-A .NET client library is available in the [`LibreSpeed.NET`](https://github.com/Memphizzz/LibreSpeed.NET) repo ([NuGet](https://www.nuget.org/packages/LibreSpeed.NET)), maintained by [MemphiZ](https://github.com/Memphizzz).
+# 3. Install Apache + PHP
+apt update
+apt install -y apache2 php php-cli php-mbstring php-xml
 
-## Development
+# 4. Upload files
+scp -r ./* root@your-server-ip:/var/www/html/
 
-If you want to contribute or develop with LibreSpeed, see [DEVELOPMENT.md](DEVELOPMENT.md) for information about using npm for development tasks, linting, and formatting.
+# 5. Install SSL
+apt install -y certbot python3-certbot-apache
+certbot --apache -d yourdomain.com
 
-## Design switch
+# 6. Done!
+```
 
-LibreSpeed supports both the classic and modern UI. The root `index.html` acts as a lightweight switcher and redirects to `index-classic.html` or `index-modern.html` based on `config.json` (`useNewDesign`) or URL overrides (`?design=new` / `?design=old`). For architecture and deployment details (including Docker behavior), see [DESIGN_SWITCH.md](DESIGN_SWITCH.md).
+**Recommended:** DigitalOcean ($6/mo), Linode, Vultr, Hetzner
 
-## Stability test
+### Option 3: Docker
 
-LibreSpeed includes a standalone connection stability test at `stability.html`, linked from both the classic and modern interfaces. It repeatedly measures ping over a selected duration and reports current, average, minimum, maximum, jitter, and failed request percentage values with a live chart.
+```bash
+# Coming soon!
+docker pull knowyourspeed/speedtest
+docker run -p 80:80 knowyourspeed/speedtest
+```
 
-The stability test can target the local LibreSpeed backend, one of the configured multiple points of test, or built-in external targets such as Google, Cloudflare, and Apple. It also supports optional latency threshold alerts and CSV export of the collected samples. Docker deployments copy `stability.html` and `stability_worker.js` into the web root and reuse the same server list configuration as the main UI.
+## ⚙️ Configuration
 
-## Docker
+### Change UI Design
 
-A docker image is available on [GitHub](https://github.com/librespeed/speedtest/pkgs/container/speedtest), check our [docker documentation](doc_docker.md) for more info about it.
-The image is built every week to include an updated version of the ipinfo-DB used for ISP detection. Also this ensures, that the latest security patches in PHP are installed. Therefore we recommend to use the `latest` image.
+Edit `config.json`:
+```json
+{
+  "useNewDesign": true    // true = Modern UI, false = Classic UI
+}
+```
 
-## Go backend
+### Adjust Test Duration
 
-A Go implementation is available in the [`speedtest-go`](https://github.com/librespeed/speedtest-go) repo, maintained by [Maddie Zhan](https://github.com/maddie).
+Edit `settings.json`:
+```json
+{
+  "telemetry_level": "off",
+  "time_dl_max": 15,      // Download test duration (seconds)
+  "time_ul_max": 15       // Upload test duration (seconds)
+}
+```
 
-## Rust backend
+### Enable Results Database (Optional)
 
-A Rust implementation is available in the [`speedtest-rust`](https://github.com/librespeed/speedtest-rust) repo, maintained by [Sudo Dios](https://github.com/sudodios).
+1. Create MySQL database
+2. Import `results/telemetry_mysql.sql`
+3. Configure `results/telemetry_settings.php`
+4. Set `"telemetry_level": "full"` in `settings.json`
 
-## Node.js backend
+## 🎨 Customization
 
-A partial Node.js implementation is available in the `node` branch, developed by [dunklesToast](https://github.com/dunklesToast). It's not recommended to use at the moment.
+### Change Logo
 
-## Donate
+Replace `frontend/images/logo-custom.svg` with your own logo.
 
-[![Donate with Liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/fdossena/donate)
-[Donate with PayPal](https://www.paypal.me/sineisochronic)
+### Change Colors
 
-## License
+Edit `frontend/styling/index.css`:
+```css
+:root {
+  --primary-color: #your-color;
+  --accent-color: #your-accent;
+}
+```
 
-Copyright (C) 2016-2024 Federico Dossena
+### Change Text
+
+Edit `index-modern.html` or `index-classic.html` directly.
+
+## 📊 How It Works
+
+1. **Visitor opens your website**
+2. **Clicks "Start Test"**
+3. **JavaScript measures:**
+   - Ping by timing HTTP requests
+   - Download by fetching random data from `backend/garbage.php`
+   - Upload by sending data to `backend/empty.php`
+4. **Results display in real-time**
+
+### Backend Endpoints
+
+- `backend/garbage.php` - Generates random data for download test
+- `backend/empty.php` - Receives data for upload/ping tests
+- `backend/getIP.php` - Returns visitor's IP and geolocation
+
+## 🌍 Server Requirements
+
+### Minimum Specs
+
+- **CPU:** 1 core
+- **RAM:** 1GB
+- **Bandwidth:** 50 Mbps
+- **Storage:** 100MB
+
+### Recommended Specs
+
+- **CPU:** 2+ cores
+- **RAM:** 2GB
+- **Bandwidth:** 100+ Mbps (unmetered ideal)
+- **Storage:** 500MB
+
+**Note:** Server bandwidth affects maximum testable speeds!
+
+## 📱 Browser Support
+
+- ✅ Chrome/Edge (latest)
+- ✅ Firefox (latest)
+- ✅ Safari (latest)
+- ✅ Mobile browsers
+- ✅ Internet Explorer 11 (classic UI)
+
+## 🔒 Privacy & Security
+
+- ✅ **No tracking or analytics** (by default)
+- ✅ **No external dependencies** (self-hosted)
+- ✅ **No user data stored** (unless you enable telemetry)
+- ✅ **Open source** - audit the code yourself
+- ✅ **GDPR compliant** (when self-hosted)
+
+## 🐛 Troubleshooting
+
+### Start button doesn't work
+
+- Check browser console (F12) for errors
+- Verify PHP is installed: `php -v`
+- Test backend: `https://yourdomain.com/backend/getIP.php`
+
+### Tests show 0 Mbps
+
+- Check server bandwidth isn't limited
+- Verify PHP files have execute permissions
+- Check that `backend/` folder is accessible
+
+### Slow speeds even with fast connection
+
+- Upgrade server bandwidth
+- Choose server location closer to users
+- Check for bandwidth throttling/limits
+
+## 📈 Performance Tips
+
+1. **Use a VPS** instead of shared hosting
+2. **Choose server location** near your target audience
+3. **Enable HTTP/2** for faster connections
+4. **Use CDN** for static assets (optional)
+5. **Optimize PHP** settings for larger uploads
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+### Development
+
+```bash
+# Clone the repo
+git clone https://github.com/yourusername/knowyourspeed.git
+
+# Test locally with PHP built-in server
+cd knowyourspeed
+php -S localhost:8000
+
+# Open browser
+open http://localhost:8000
+```
+
+### Based On
+
+This project is built on [LibreSpeed](https://github.com/librespeed/speedtest) and rebranded/customized as KnowYourSpeed.
+
+## 📄 License
+
+Based on LibreSpeed - LGPL-3.0-or-later
+
+Copyright (C) 2016-2024 Federico Dossena (LibreSpeed original)
+Copyright (C) 2024 KnowYourSpeed (modifications and branding)
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Lesser General Public License as published by
 the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
+See [LICENSE](LICENSE) for details.
 
-You should have received a copy of the GNU Lesser General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/lgpl>.
+## 🙏 Credits
+
+- Original LibreSpeed by [Federico Dossena](https://github.com/adolfintel)
+- Icons and UI design customized for KnowYourSpeed
+- Built with vanilla JavaScript, PHP, and love ❤️
+
+## 📞 Support
+
+- 🐛 **Bug Reports:** [GitHub Issues](https://github.com/yourusername/knowyourspeed/issues)
+- 💬 **Questions:** [GitHub Discussions](https://github.com/yourusername/knowyourspeed/discussions)
+- 📧 **Email:** your.email@example.com
+
+## ⭐ Star Us!
+
+If you find this useful, please give us a star on GitHub! ⭐
+
+---
+
+**Made with ❤️ for the open source community**
+
+[Website](#) | [Demo](#) | [Documentation](#) | [GitHub](https://github.com/yourusername/knowyourspeed)

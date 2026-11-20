@@ -1,10 +1,63 @@
-results/idObfuscation_salt.php
-backend/getIP_serverLocation.php
-db-dir/
-.vscode/
+# Dependencies
 node_modules/
-playwright-report/
+vendor/
+
+# Logs
+*.log
+speedtest.log
+npm-debug.log*
+
+# OS Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Environment
+.env
+.env.local
+
+# Results & Telemetry (if you enable database)
+results/*.db
+results/telemetry_settings.php
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.cache
+
+# Build outputs (if using build tools)
+dist/
+build/
+
+# Test files
 test-results/
-results/speedtest_telemetry.db
-results/speedtest_telemetry.db-shm
-results/speedtest_telemetry.db-wal
+coverage/
+playwright-report/
+
+# PHP
+composer.phar
+composer.lock
+
+# Mac
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Windows
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*

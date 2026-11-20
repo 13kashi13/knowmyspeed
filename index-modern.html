@@ -12,20 +12,20 @@
   <meta name="theme-color" content="#000000" />
   <script type="text/javascript" src="speedtest.js"></script>
   <script type="text/javascript">
-    // Set this to a different URL to load the server list from another location.
-    var SPEEDTEST_SERVERS = "server-list.json";
+    // Use only local server, not external server list
+    var SPEEDTEST_SERVERS = null;
   </script>
   <script type="text/javascript" src="frontend/javascript/index.js"></script>
   <link rel="stylesheet" type="text/css" href="frontend/styling/index.css" />
-  <title>LibreSpeed - Free and Open Source Speedtest</title>
+  <title>KnowYourSpeed - Test Your Internet Connection Speed</title>
 </head>
 
 <body>
   <header>
-    <img src="frontend/images/logo.svg" alt="LibreSpeed" />
+    <img src="frontend/images/logo-custom.svg" alt="KnowYourSpeed" />
   </header>
   <main>
-    <h1>Free and Open Source Speedtest.</h1>
+    <h1>Test Your Internet Speed</h1>
     <p class="tagline">No Flash, No Java, No Websockets, No Bullsh*t</p>
 
     <div class="server-selector">
